@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>블로그 후기 전용 주소 만들기 | 렌탈자판기</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+:root {
+  --bg: #f6f7f4; --card: #ffffff; --ink: #1c211d; --sub: #5c665f; --line: #e2e6e0;
+  --brand: #0a8f4f; --brand-ink: #ffffff; --tint: #e9f6ee; --warn: #fff4dc; --warn-ink: #6b4a00;
+  --bad: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121512; --card: #1b1f1b; --ink: #eef1ec; --sub: #a3ada5; --line: #2c322c;
+    --brand: #2fbf78; --brand-ink: #06210f; --tint: #17291e; --warn: #33290f; --warn-ink: #f1d48a;
+    --bad: #ff8a80;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 16px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+}
+main { max-width: 680px; margin: 0 auto; padding: 0 16px 60px; }
+header { padding: 32px 0 8px; }
+.store { font-size: 14px; font-weight: 700; color: var(--brand); }
+h1 { font-size: 24px; line-height: 1.3; margin: 6px 0 6px; }
+.lead { color: var(--sub); margin: 0; font-size: 15px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 16px; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+h2 .n { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); color: var(--brand-ink);
+  align-items: center; justify-content: center; font-size: 14px; margin-right: 8px; }
+input[type="text"] {
+  width: 100%; font: inherit; font-size: 20px; letter-spacing: 0.04em; padding: 12px 14px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink);
+}
+input[type="text"]:focus { outline: none; border-color: var(--brand); }
+.hint { font-size: 14px; color: var(--sub); margin: 8px 0 0; min-height: 1.6em; }
+.hint.bad { color: var(--bad); font-weight: 600; }
+.hint.ok { color: var(--brand); font-weight: 600; }
+.products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.products button {
+  font: inherit; font-weight: 600; padding: 12px 6px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.products button[aria-pressed="true"] { border-color: var(--brand); background: var(--tint); color: var(--brand); }
+pre {
+  margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 15px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px;
+}
+pre.empty { color: var(--sub); }
+.btn {
+  display: block; width: 100%; margin-top: 12px; text-align: center; font: inherit; font-weight: 700;
+  background: var(--brand); color: var(--brand-ink); border: 0; border-radius: 12px; padding: 14px; cursor: pointer;
+}
+.btn:disabled { opacity: 0.4; cursor: default; }
+.note { background: var(--warn); color: var(--warn-ink); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+.check { margin-top: 12px; font-size: 14px; }
+.check a { color: var(--brand); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="store">렌탈자판기 · 직원용</div>
+    <h1>블로그 후기 전용 주소 만들기</h1>
+    <p class="lead">주문번호를 붙여 넣고 상품을 고르면, 고객에게 보낼 톡톡 문구가 완성됩니다.</p>
+  </header>
+
+  <section>
+    <h2><span class="n">1</span>주문번호 붙여 넣기</h2>
+    <input id="order" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 2026120612345678" aria-describedby="hint">
+    <p class="hint" id="hint">주문번호 16자리를 그대로 붙여 넣으세요. (상품주문번호도 됩니다)</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>빌린 상품 고르기</h2>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>문구 복사해서 톡톡에 붙이기</h2>
+    <pre id="out" class="empty">주문번호와 상품을 넣으면 여기에 문구가 나옵니다.</pre>
+    <button class="btn" id="copy" type="button" disabled>문구 복사하기</button>
+    <p class="check" id="check" hidden>보내기 전에 한 번 눌러 보세요: <a id="plink" target="_blank" rel="noopener">상품 주소 열어 보기</a></p>
+    <div class="note">참여는 한 분당 1회입니다. 이전에 페이백을 받은 고객인지 먼저 확인해 주세요.</div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var PRODUCTS = [
+    ["포켓4", "13425697585"], ["포켓3", "11796295168"], ["액션6", "12703192095"],
+    ["액션5", "12292652675"], ["고프로13", "12079879114"], ["글램팜", "13173760028"]
+  ];
+  var STORE = "https://smartstore.naver.com/allmarketfit/products/";
+  var TALK = "https://talk.naver.com/ct/wy21ivf?from=blog_";
+  var GUIDE = "https://guide.marketfeat.co.kr/blog-review/";
+
+  var $order = document.getElementById("order"), $hint = document.getElementById("hint"),
+      $products = document.getElementById("products"), $out = document.getElementById("out"),
+      $copy = document.getElementById("copy"), $check = document.getElementById("check"),
+      $plink = document.getElementById("plink");
+  var picked = null, message = "";
+
+  PRODUCTS.forEach(function (p) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = p[0]; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () {
+      picked = p;
+      Array.prototype.forEach.call($products.children, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+    $products.appendChild(b);
+  });
+
+  function code() {
+    var digits = $order.value.replace(/\D/g, "");
+    if (!digits) return { state: "empty" };
+    if (digits.length !== 16) return { state: "bad", n: digits.length };
+    return { state: "ok", value: digits.slice(-8) };
+  }
+
+  function render() {
+    var c = code();
+    $hint.className = "hint";
+    if (c.state === "empty") $hint.textContent = "주문번호 16자리를 그대로 붙여 넣으세요. (상품주문번호도 됩니다)";
+    else if (c.state === "bad") { $hint.textContent = "숫자가 " + c.n + "자리입니다. 주문번호는 16자리예요. 다시 붙여 넣어 주세요."; $hint.className = "hint bad"; }
+    else { $hint.textContent = "구분값(뒤 8자리): " + c.value; $hint.className = "hint ok"; }
+
+    if (c.state !== "ok" || !picked) {
+      message = ""; $out.className = "empty"; $copy.disabled = true; $check.hidden = true;
+      $out.textContent = c.state === "ok" ? "상품을 골라 주세요." : "주문번호와 상품을 넣으면 여기에 문구가 나옵니다.";
+      return;
+    }
+    var product = STORE + picked[1] + "?nt_source=blog&nt_medium=review&nt_detail=" + c.value;
+    message = [
+      "블로그 후기 참여 감사합니다 🙂",
+      "아래 주소 두 개를 글에 넣어 주세요.",
+      "고객님 글 전용 주소라 꼭 이 주소 그대로 부탁드려요!",
+      "",
+      "① 상품 주소 (예약 과정 소개하실 때)",
+      product,
+      "",
+      "② 문의 주소 (글 맨 끝에)",
+      TALK + c.value,
+      "",
+      "작성 방법은 여기서 확인하실 수 있어요👇",
+      GUIDE
+    ].join("\n");
+    $out.textContent = message; $out.className = ""; $copy.disabled = false;
+    $plink.href = product; $check.hidden = false;
+  }
+
+  function done(ok) {
+    $copy.textContent = ok ? "복사했어요 — 톡톡에 붙여 넣으세요" : "복사가 안 됐어요. 문구를 길게 눌러 복사해 주세요";
+    setTimeout(function () { $copy.textContent = "문구 복사하기"; }, 2500);
+  }
+  $copy.addEventListener("click", function () {
+    if (!message) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(message).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+    try {
+      var t = document.createElement("textarea");
+      t.value = message; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.appendChild(t); t.select();
+      var ok = document.execCommand("copy"); document.body.removeChild(t); done(ok);
+    } catch (e) { done(false); }
+  });
+  $order.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>
