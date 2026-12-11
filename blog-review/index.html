@@ -95,6 +95,11 @@ strong { font-weight: 700; }
 .inner li { margin-bottom: 4px; }
 .formula { font-weight: 700; background: var(--tint); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
 .star { color: var(--brand); font-weight: 700; }
+.faq { margin: 0; }
+.faq dt { font-weight: 700; margin-top: 14px; }
+.faq dt:first-child { margin-top: 0; }
+.faq dt::before { content: "Q. "; color: var(--brand); }
+.faq dd { margin: 4px 0 0; color: var(--sub); }
 footer { color: var(--sub); font-size: 13px; text-align: center; padding: 28px 0 0; }
 .bar {
   position: fixed; left: 0; right: 0; bottom: 0;
@@ -114,10 +119,10 @@ footer { color: var(--sub); font-size: 13px; text-align: center; padding: 28px 0
   </header>
 
   <section>
-    <h2>참여 방법 <small>글을 쓰기 전에 톡톡으로 먼저 알려주세요</small></h2>
+    <h2>참여 방법 <small>글을 쓰기 전에 아래 버튼부터 눌러주세요</small></h2>
     <ol class="steps">
-      <li><span class="t">톡톡으로 "블로그 후기 참여할게요" 보내기</span>
-        <span class="d">글에 넣을 전용 주소 두 개(상품 주소·문의 주소)를 보내드려요.</span></li>
+      <li><span class="t">아래 [톡톡으로 참여 신청하기] 누르기</span>
+        <span class="d">대여 내역을 확인해서 글에 넣을 전용 주소 두 개(상품 주소·문의 주소)를 톡톡으로 바로 보내드려요. 대여가 시작된 뒤부터 받을 수 있어요.</span></li>
       <li><span class="t">아래 조건에 맞춰 글 쓰기</span>
         <span class="d">받은 전용 주소 두 개를 그대로 넣어주세요.</span></li>
       <li><span class="t">톡톡으로 글 주소 보내기</span>
@@ -188,6 +193,28 @@ footer { color: var(--sub); font-size: 13px; text-align: center; padding: 28px 0
       <li>글자수나 사진 수가 모자란 경우</li>
       <li>6개월 안에 글을 지운 경우 <span class="sub">— 다음 참여가 제한돼요</span></li>
     </ul>
+  </section>
+
+  <section>
+    <h2>자주 묻는 질문</h2>
+    <dl class="faq">
+      <dt>추첨인가요?</dt>
+      <dd>아니요. 조건을 채운 글은 모두 2만원을 보내드려요.</dd>
+      <dt>2만원은 어떻게 받나요?</dt>
+      <dd>알려주신 계좌로 현금을 송금해 드려요. 네이버 포인트가 아니에요.</dd>
+      <dt>언제까지 써야 하나요?</dt>
+      <dd>반납일로부터 30일 이내예요.</dd>
+      <dt>여러 번 빌리거나 여러 상품을 빌리면 각각 받을 수 있나요?</dt>
+      <dd>한 분당 1회예요.</dd>
+      <dt>주문한 사람이 아닌 동행인의 블로그에 써도 되나요?</dt>
+      <dd>네, 괜찮아요. 참여 신청은 주문하신 분의 네이버 계정으로 [톡톡으로 참여 신청하기]를 눌러주세요. 받은 전용 주소를 동행인 글에 넣으시면 돼요.</dd>
+      <dt>쇼핑커넥트(제휴) 링크를 같이 넣어도 되나요?</dt>
+      <dd>네, 넣으셔도 돼요. 다만 톡톡으로 받은 전용 주소 두 개는 꼭 함께 넣어주세요.</dd>
+      <dt>네이버 포토리뷰 이벤트와 같이 참여할 수 있나요?</dt>
+      <dd>네, 서로 다른 이벤트라 둘 다 참여하실 수 있어요.</dd>
+      <dt>버튼을 눌렀는데 대여 내역을 못 찾았다고 나와요.</dt>
+      <dd>주문하신 계정과 다른 계정으로 들어오신 경우예요. 톡톡에 주문하신 분 성함과 주문번호를 남겨주시면 직원이 확인해 드려요.</dd>
+    </dl>
   </section>
 
   <footer>렌탈자판기 · 궁금한 점은 네이버 톡톡으로 편하게 물어보세요</footer>
